@@ -1,0 +1,15 @@
+{
+  "skins": [
+    { "id": "Mosquito", "cost": 0, "prefabKey": "Bugs_assets/Prefabs/Mosquito", "iconKey": "Bugs_assets/sprites/icon/mosquito-fly_00000", "isDefault": true },
+    { "id": "Wasp", "cost": 100, "prefabKey": "Bugs_assets/Prefabs/Wasp", "iconKey": "Bugs_assets/sprites/icon/wasp-fly_00000", "isDefault": false },
+    { "id": "Ladybird", "cost": 150, "prefabKey": "Bugs_assets/Prefabs/Ladybird", "iconKey": "Bugs_assets/sprites/icon/ladybird-fly_00000", "isDefault": false },
+    { "id": "Moth", "cost": 200, "prefabKey": "Bugs_assets/Prefabs/Moth", "iconKey": "Bugs_assets/sprites/icon/moth-fly_00000", "isDefault": false },
+    { "id": "Gadfly", "cost": 250, "prefabKey": "Bugs_assets/Prefabs/Gadfly", "iconKey": "Bugs_assets/sprites/icon/Gadfly-fly_00000", "isDefault": false },
+    { "id": "Beetle", "cost": 300, "prefabKey": "Bugs_assets/Prefabs/Beetle", "iconKey": "Bugs_assets/sprites/icon/Beetle-fly_00000", "isDefault": false },
+    { "id": "Bumblebee", "cost": 350, "prefabKey": "Bugs_assets/Prefabs/Bumblebee", "iconKey": "Bugs_assets/sprites/icon/bumblebee-fly_00000", "isDefault": false },
+    { "id": "Dragonfly", "cost": 400, "prefabKey": "Bugs_assets/Prefabs/Dragonfly", "iconKey": "Bugs_assets/sprites/icon/dragonfly-fly_00000", "isDefault": false },
+    { "id": "Fly", "cost": 450, "prefabKey": "Bugs_assets/Prefabs/Fly", "iconKey": "Bugs_assets/sprites/icon/fly-fly_00000", "isDefault": false },
+    { "id": "Robberfly", "cost": 500, "prefabKey": "Bugs_assets/Prefabs/Robberfly", "iconKey": "Bugs_assets/sprites/icon/robber fly-fly_00000", "isDefault": false },
+    { "id": "Glowworm", "cost": 600, "prefabKey": "Bugs_assets/Prefabs/Glowworm", "iconKey": "Bugs_assets/sprites/icon/glow-worm-fly_00000", "isDefault": false }
+  ]
+}

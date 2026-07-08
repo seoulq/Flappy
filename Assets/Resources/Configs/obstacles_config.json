@@ -1,0 +1,7 @@
+{
+  "spawnInterval": 6.0,
+  "gapSize": 4.0,
+  "minHeight": -2.0,
+  "maxHeight": 2.0,
+  "despawnDistanceBehind": 10.0
+}

@@ -1,0 +1,7 @@
+{
+  "gravity": -9,
+  "jumpForce": 6.0,
+  "forwardSpeed": 2.0,
+  "minRotationZ": -80,
+  "maxRotationZ": 50
+}
