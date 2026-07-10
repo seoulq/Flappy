@@ -1,4 +1,3 @@
-using System;
 using FlappyBird.Core.Signals;
 using UnityEngine;
 using Zenject;

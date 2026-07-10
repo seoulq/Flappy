@@ -955,7 +955,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _offsetX: 3
-  _offsetY: 1
   _smoothSpeed: 5
 --- !u!1 &584811544
 GameObject:
@@ -1120,7 +1119,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _panel: {fileID: 736805891}
-  _finalScoreText: {fileID: 0}
   _retryButton: {fileID: 1787967706}
   _menuButton: {fileID: 316723573}
 --- !u!1 &619394800
@@ -1464,6 +1462,51 @@ Transform:
   - {fileID: 1344815430}
   - {fileID: 486706468}
   - {fileID: 1497542605}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1285712568
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1285712570}
+  - component: {fileID: 1285712569}
+  m_Layer: 0
+  m_Name: CoinFactory
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1285712569
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1285712568}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70dab38e1049429e96b5e5230105dd7e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _coinPrefab: {fileID: 7300798390087520297, guid: cb9fc6ce77145184dade1beb51ee4c00, type: 3}
+--- !u!4 &1285712570
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1285712568}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 37.845936, y: 2.505003, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1344815429
@@ -2440,7 +2483,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _playerPrefab: {fileID: 760132605903026136, guid: c941d058093900e45b048dd1b18f3f30, type: 3}
   _pipeFactory: {fileID: 584811545}
-  _coinPrefab: {fileID: 7300798390087520297, guid: cb9fc6ce77145184dade1beb51ee4c00, type: 3}
+  _coinFactory: {fileID: 1285712569}
 --- !u!4 &1950344615
 Transform:
   m_ObjectHideFlags: 0
@@ -2685,6 +2728,7 @@ SceneRoots:
   - {fileID: 113674819}
   - {fileID: 221753564}
   - {fileID: 884118513}
+  - {fileID: 1285712570}
   - {fileID: 584811546}
   - {fileID: 1723214917}
   - {fileID: 610979908}

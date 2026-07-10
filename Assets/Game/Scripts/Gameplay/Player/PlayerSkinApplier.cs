@@ -29,21 +29,6 @@ namespace FlappyBird.Gameplay.Player
                 return;
 
             GameObject skinInstance = _skinLoader.LoadAndInstantiateSkin(skinDef.PrefabKey);
-
-            if (skinInstance != null)
-            {
-                SetupAnimator(skinInstance);
-            }
-            
-        }
-
-        private void SetupAnimator(GameObject skinInstance)
-        {
-            var controller = GetComponent<PlayerAnimator>();
-            if (controller != null)
-            {
-                controller.SetAnimator(skinInstance.GetComponentInChildren<Animator>());
-            }
         }
     }
 }

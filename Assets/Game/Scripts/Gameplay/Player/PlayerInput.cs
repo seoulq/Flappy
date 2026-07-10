@@ -1,4 +1,3 @@
-using System;
 using FlappyBird.Core.Signals;
 using UnityEngine;
 using Zenject;
@@ -11,7 +10,6 @@ namespace FlappyBird.Gameplay.Player
         private SignalBus _signalBus;
         
         private bool _isDead;
-        
         
         [Inject]
         private void Construct(PlayerMovement movement, SignalBus signalBus)

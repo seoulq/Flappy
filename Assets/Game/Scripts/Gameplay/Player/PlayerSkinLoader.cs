@@ -1,11 +1,21 @@
+using FlappyBird.Core.Shop;
 using UnityEngine;
+using Zenject;
 
 namespace FlappyBird.Gameplay.Player
 {
     public class PlayerSkinLoader : MonoBehaviour
     {
         [SerializeField] private Transform _visualContainer;
+        
+        private IInstantiator  _instantiator;
 
+        [Inject]
+        private void Construct(IInstantiator instantiator)
+        {
+            _instantiator = instantiator;
+        }
+        
         public GameObject LoadAndInstantiateSkin(string prefabKey)
         {
             if (string.IsNullOrEmpty(prefabKey))
@@ -18,7 +28,7 @@ namespace FlappyBird.Gameplay.Player
 
             ClearContainer();
             
-            var instance = Instantiate(skinVisualPrefab, _visualContainer);
+            var instance = _instantiator.InstantiatePrefab(skinVisualPrefab, transform);
             instance.transform.localPosition = Vector3.zero;
             
             return instance;

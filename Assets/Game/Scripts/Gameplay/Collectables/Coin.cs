@@ -26,7 +26,7 @@ namespace FlappyBird.Gameplay.Collectables
             {
                 _signalBus.Fire(new CoinCollectedSignal { Amount = _economyConfig.CoinValue });
                 
-                _coinFactory.Recycle(this);
+                gameObject.SetActive(false);
             }
         }
     }

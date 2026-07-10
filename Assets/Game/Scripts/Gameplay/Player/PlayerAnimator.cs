@@ -1,10 +1,10 @@
-using System;
 using FlappyBird.Core.Signals;
 using UnityEngine;
 using Zenject;
 
 namespace FlappyBird.Gameplay.Player
 {
+    [RequireComponent(typeof(Animator))]
     public class PlayerAnimator : MonoBehaviour
     {
         private Animator _animator;
@@ -16,6 +16,7 @@ namespace FlappyBird.Gameplay.Player
         private void Construct(SignalBus signalBus)
         {
             _signalBus =  signalBus;
+            _animator = GetComponent<Animator>();
         }
 
         private void OnEnable()
@@ -32,11 +33,5 @@ namespace FlappyBird.Gameplay.Player
         {
             _animator.SetBool(IsDeadHash, true);
         }
-        
-        public void SetAnimator(Animator newAnimator)
-        {
-            _animator = newAnimator;
-        }
-        
     }
 }
