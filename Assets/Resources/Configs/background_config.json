@@ -1,6 +1,5 @@
 {
   "farSpeedMultiplier": 0.2,
   "midSpeedMultiplier": 0.4,
-  "nearSpeedMultiplier": 0.8,
-  "tileCount": 3
+  "nearSpeedMultiplier": 0.8
 }

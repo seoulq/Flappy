@@ -8,12 +8,12 @@ namespace FlappyBird.Gameplay
     public class GameplayState : IGameState
     {
         private readonly PlayerController _player;
-        private readonly PipeSpawner _spawner;
+        private readonly ObstacleSectionSpawner _spawner;
         private readonly BackgroundScroller _scroller;
 
         public GameplayState(
             PlayerController player,
-            PipeSpawner spawner,
+            ObstacleSectionSpawner spawner,
             BackgroundScroller scroller)
         {
             _player = player;

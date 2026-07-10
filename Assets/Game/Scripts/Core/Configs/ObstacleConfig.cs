@@ -7,5 +7,6 @@ namespace FlappyBird.Core.Configs
         public float MinHeight { get; set; }
         public float MaxHeight { get; set; }
         public float DespawnDistanceBehind { get; set; }
+        public float CoinSpawnChance { get; set; }
     }
 }

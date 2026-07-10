@@ -1,4 +1,5 @@
 using FlappyBird.Core.Shop;
+using UnityEngine;
 
 namespace FlappyBird.UI.Shop.ViewModel
 {
@@ -9,14 +10,14 @@ namespace FlappyBird.UI.Shop.ViewModel
         public int Cost { get; }
         public BindableProperty<bool> IsPurchased { get; } = new();
         public BindableProperty<bool> IsSelected { get; } = new();
-        public string IconKey { get; }
+        public Sprite Icon { get; }
         
-        public ShopItemViewModel(SkinDefinition definition)
+        public ShopItemViewModel(SkinDefinition definition, Sprite icon)
         {
             SkinId = definition.Id;
             DisplayName = definition.Id;
             Cost = definition.Cost;
-            IconKey = definition.IconKey;
+            Icon = icon;
         }
     }
 }

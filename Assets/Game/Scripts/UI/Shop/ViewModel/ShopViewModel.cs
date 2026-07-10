@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using FlappyBird.Core.Economy;
 using FlappyBird.Core.Shop;
+using UnityEngine;
 
 namespace FlappyBird.UI.Shop.ViewModel
 {
@@ -21,7 +22,12 @@ namespace FlappyBird.UI.Shop.ViewModel
 
             foreach (var skin in shopService.AllSkins)
             {
-                var item = new ShopItemViewModel(skin);
+                Sprite iconSprite = null;
+                if (!string.IsNullOrEmpty(skin.IconKey))
+                {
+                    iconSprite = Resources.Load<Sprite>(skin.IconKey);
+                }
+                var item = new ShopItemViewModel(skin, iconSprite);
                 item.IsPurchased.Value = shopService.IsPurchased(skin.Id);
                 item.IsSelected.Value = shopService.SelectedSkinId == skin.Id;
                 _items.Add(item);

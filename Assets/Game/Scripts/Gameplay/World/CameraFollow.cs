@@ -7,7 +7,6 @@ namespace FlappyBird.Gameplay.World
     public class CameraFollow : MonoBehaviour
     {
         [SerializeField] private float _offsetX = 2f;
-        [SerializeField] private float _offsetY = 1f;
         [SerializeField] private float _smoothSpeed = 5f;
 
         private Transform _target;

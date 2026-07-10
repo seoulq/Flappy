@@ -12,6 +12,7 @@ namespace FlappyBird.UI.Shop.View
         [SerializeField] private TextMeshProUGUI _costText;
         [SerializeField] private Button _purchaseButton;
         [SerializeField] private Image _skinIcon;
+        [SerializeField] private TextMeshProUGUI _purchaseButtonText;
         
         private ShopItemViewModel _viewModel;
         private Action _onPurchase;
@@ -26,19 +27,16 @@ namespace FlappyBird.UI.Shop.View
             _nameText.text = viewModel.DisplayName;
             _costText.text = viewModel.Cost.ToString();
 
-            if (!string.IsNullOrEmpty(viewModel.IconKey))
+            if (viewModel.Icon != null)
             {
-                var sprite = Resources.Load<Sprite>(viewModel.IconKey);
-                if (sprite != null) _skinIcon.sprite = sprite;
+                _skinIcon.sprite = viewModel.Icon;
             }
             
             viewModel.IsPurchased.Changed += OnPurchasedChanged;
-            viewModel.IsSelected.Changed += OnSelectedChanged;
             
             _purchaseButton.onClick.AddListener(OnPurchaseClicked);
 
             OnPurchasedChanged(viewModel.IsPurchased.Value);
-            OnSelectedChanged(viewModel.IsSelected.Value);
         }
 
         private void OnSelectClicked()
@@ -57,7 +55,7 @@ namespace FlappyBird.UI.Shop.View
             {
                 _costText.gameObject.SetActive(false);
 
-                _purchaseButton.GetComponentInChildren<TextMeshProUGUI>().text = "SELECT";
+                _purchaseButtonText.text = "SELECT";
 
                 _purchaseButton.onClick.RemoveAllListeners();
                 _purchaseButton.onClick.AddListener(OnSelectClicked);
@@ -66,16 +64,11 @@ namespace FlappyBird.UI.Shop.View
             {
                 _costText.gameObject.SetActive(true);
 
-                _purchaseButton.GetComponentInChildren<TextMeshProUGUI>().text = "BUY";
+                _purchaseButtonText.text = "BUY";
 
                 _purchaseButton.onClick.RemoveAllListeners();
                 _purchaseButton.onClick.AddListener(OnPurchaseClicked);
             }
-        }
-        
-        private void OnSelectedChanged(bool selected)
-        {
-         
         }
 
          private void OnDestroy()
@@ -83,8 +76,7 @@ namespace FlappyBird.UI.Shop.View
             if (_viewModel != null)
             {
                 _viewModel.IsPurchased.Changed -= OnPurchasedChanged;
-                _viewModel.IsSelected.Changed -= OnSelectedChanged;
             }
         }
-}
+    }
 }

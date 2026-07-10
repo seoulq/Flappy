@@ -292,6 +292,7 @@ MonoBehaviour:
   _costText: {fileID: 2601088235594376694}
   _purchaseButton: {fileID: 7019451163145669844}
   _skinIcon: {fileID: 2883266281588520298}
+  _purchaseButtonText: {fileID: 7141640294545738122}
 --- !u!1 &5591464762874059191
 GameObject:
   m_ObjectHideFlags: 0

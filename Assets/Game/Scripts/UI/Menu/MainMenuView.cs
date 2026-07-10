@@ -1,7 +1,6 @@
-using FlappyBird.Core.StateMachine;
 using UnityEngine;
 using UnityEngine.UI;
-using Zenject;
+
 
 namespace FlappyBird.UI.Menu
 {
@@ -10,7 +9,9 @@ namespace FlappyBird.UI.Menu
         [SerializeField] private Button _playButton;
         [SerializeField] private Button _shopButton;
         [SerializeField] private GameObject _shopPanel;
-
+        
+        private const string SceneName = "GameplayScene";
+        
         private void Awake()
         {
             _playButton.onClick.AddListener(OnPlayClicked);
@@ -19,7 +20,7 @@ namespace FlappyBird.UI.Menu
 
         private void OnPlayClicked()
         {
-            UnityEngine.SceneManagement.SceneManager.LoadScene("SampleScene");
+            UnityEngine.SceneManagement.SceneManager.LoadScene(SceneName);
         }
 
         private void OnShopClicked()

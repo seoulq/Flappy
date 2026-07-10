@@ -1,7 +1,6 @@
 using FlappyBird.Core.Economy;
 using FlappyBird.Core.Signals;
 using UnityEngine;
-using UnityEngine.UI;
 using Zenject;
 using TMPro;
 
@@ -12,11 +11,17 @@ namespace FlappyBird.UI.Hud
         [SerializeField] private TextMeshProUGUI _scoreText;
         [SerializeField] private TextMeshProUGUI _currencyText;
         
-        [Inject] private ICurrencyWallet _wallet;
-        [Inject] private SignalBus _signalBus;
+        private ICurrencyWallet _wallet;
+        private SignalBus _signalBus;
         
         private int _score;
 
+        [Inject]
+        private void Construct(SignalBus signalBus, ICurrencyWallet wallet)
+        {
+            _signalBus = signalBus;
+            _wallet = wallet;
+        }
         private void Start()
         {
             _score = 0;

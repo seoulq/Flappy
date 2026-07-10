@@ -6,11 +6,11 @@ namespace FlappyBird.Gameplay
 {
     public class GameOverState : IGameState
     {
-        private readonly PipeSpawner _spawner;
+        private readonly ObstacleSectionSpawner _spawner;
         private readonly BackgroundScroller _scroller;
 
         public GameOverState(
-            PipeSpawner spawner,
+            ObstacleSectionSpawner spawner,
             BackgroundScroller scroller)
         {
             _spawner = spawner;
@@ -25,7 +25,7 @@ namespace FlappyBird.Gameplay
 
         public void Exit()
         {
-            // Подготовка к рестарту
+            
         }
     }
 }

@@ -10,6 +10,8 @@ namespace Game.Scripts.Ads
     {
         private Banner _banner;
 
+        private const string adUnitId = "demo-banner-yandex";
+        
         void Start()
         {
             RequestStickyBanner();
@@ -27,7 +29,6 @@ namespace Game.Scripts.Ads
             BannerAdSize bannerMaxSize = BannerAdSize.Sticky(GetScreenWidthDp());
             _banner = new Banner(bannerMaxSize, AdPosition.BottomCenter);
             
-            string adUnitId = "demo-banner-yandex";
             AdRequest request = new AdRequest(adUnitId);
             _banner.LoadAd(request);
             
@@ -35,6 +36,18 @@ namespace Game.Scripts.Ads
 
             _banner.OnAdFailedToLoad += HandleAdFailedToLoad;
         }
+
+        private void OnDestroy()
+        {
+            if (_banner != null)
+            {
+                _banner.OnAdLoaded -= HandleAdLoaded;
+                _banner.OnAdFailedToLoad -= HandleAdFailedToLoad;
+                
+                _banner.Destroy();
+            }
+        }
+        
         
         private void HandleAdLoaded(object sender, EventArgs args)
         {

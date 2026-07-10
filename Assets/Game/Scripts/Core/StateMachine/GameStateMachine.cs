@@ -16,7 +16,6 @@ namespace FlappyBird.Core.StateMachine
 
         public void Enter<TState>() where TState : IGameState
         {
-            _currentState?.Exit();
             _currentState = _states[typeof(TState)];
             _currentState.Enter();
         }

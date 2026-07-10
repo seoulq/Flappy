@@ -1,24 +1,28 @@
 using FlappyBird.Core.Signals;
-using FlappyBird.Core.StateMachine;
-using FlappyBird.UI.Hud;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Zenject;
-using TMPro;
+
 
 namespace FlappyBird.UI.GameOver
 {
     public class GameOverView : MonoBehaviour
     {
         [SerializeField] private GameObject _panel;
-        [SerializeField] private TextMeshProUGUI _finalScoreText;
         [SerializeField] private Button _retryButton;
         [SerializeField] private Button _menuButton;
-     
-        [Inject] private SignalBus _signalBus;
-        [Inject] private GameStateMachine _stateMachine;
+        
+        private const string SceneName = "MainMenu";
+        
+        private SignalBus _signalBus;
 
+        [Inject]
+        private void Construct(SignalBus signalBus)
+        {
+            _signalBus = signalBus;
+        }
+        
         private void Awake()
         {
             _panel.SetActive(false);
@@ -48,7 +52,7 @@ namespace FlappyBird.UI.GameOver
 
         private void OnMenuClicked()
         {
-            SceneManager.LoadScene("MainMenu");
+            SceneManager.LoadScene(SceneName);
         }
     }
 }

@@ -2,22 +2,31 @@ using UnityEngine;
 using Zenject;
 using FlappyBird.Core.Signals;
 using FlappyBird.Core.Configs;
+using FlappyBird.Gameplay.Player;
 
 namespace FlappyBird.Gameplay.Collectables
 {
     public class Coin : MonoBehaviour
     {
-        [Inject] private SignalBus _signalBus;
-        [Inject] private EconomyConfig _economyConfig;
-
+        private SignalBus _signalBus;
+        private EconomyConfig _economyConfig;
+        private CoinFactory _coinFactory;
+        
+        [Inject]
+        private void Construct(SignalBus signalBus, EconomyConfig economyConfig, CoinFactory coinFactory)
+        {
+            _signalBus = signalBus;
+            _economyConfig = economyConfig;
+            _coinFactory = coinFactory;
+        }
+        
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (other.CompareTag("Player"))
+            if (other.TryGetComponent(out PlayerTag playerTag))
             {
                 _signalBus.Fire(new CoinCollectedSignal { Amount = _economyConfig.CoinValue });
                 
-                // Прячем монетку
-                gameObject.SetActive(false); 
+                _coinFactory.Recycle(this);
             }
         }
     }

@@ -13,10 +13,10 @@ namespace FlappyBird.Gameplay.Player
         private float _verticalVelocity;
         private float _positionX;
         private float _positionY;
-        private float _minZ;
-        private float _maxZ;
+        private float _minRotationAngle;
+        private float _maxRotationAngle;
+        private const float _angleModifier = 5f;
         
-
         public event Action<Vector2> PositionChanged;
         public event Action<float> RotationChanged;
 
@@ -29,8 +29,8 @@ namespace FlappyBird.Gameplay.Player
             _gravity = config.Gravity;
             _jumpForce = config.JumpForce;
             _forwardSpeed = config.ForwardSpeed;
-            _minZ = config.MinRotationZ;
-            _maxZ = config.MaxRotationZ;
+            _minRotationAngle = config.MinRotationAngle;
+            _maxRotationAngle = config.MaxRotationAngle;
         }
         
         public void Reset(Vector2 startPosition)
@@ -60,7 +60,7 @@ namespace FlappyBird.Gameplay.Player
 
             PositionChanged?.Invoke(new Vector2(_positionX, _positionY));
             
-            var tiltAngle = Mathf.Clamp(_verticalVelocity * 5f, _minZ, _maxZ); 
+            var tiltAngle = Mathf.Clamp(_verticalVelocity * _angleModifier, _minRotationAngle, _maxRotationAngle); 
             RotationChanged?.Invoke(tiltAngle);
         }
     }

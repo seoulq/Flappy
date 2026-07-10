@@ -13,9 +13,14 @@ namespace FlappyBird.Gameplay
     {
         [SerializeField] private PlayerController _playerPrefab;
         [SerializeField] private PipeFactory _pipeFactory;
-        [SerializeField] private Coin _coinPrefab;
+        [SerializeField] private CoinFactory _coinFactory;
+        
         public override void InstallBindings()
-        {
+        {   
+            Container.Bind<Camera>()
+                .FromComponentInHierarchy()
+                .AsSingle();
+            
             Container.Bind<PlayerMovement>()
                 .AsSingle();
 
@@ -24,6 +29,10 @@ namespace FlappyBird.Gameplay
                 .AsSingle()
                 .NonLazy();
 
+            Container.Bind<PlayerSkinLoader>()
+                .FromComponentInHierarchy()
+                .AsSingle();
+            
             Container.Bind<CameraFollow>()
                 .FromComponentInHierarchy()
                 .AsSingle()
@@ -38,7 +47,7 @@ namespace FlappyBird.Gameplay
                 .FromComponentOn(_pipeFactory.gameObject)
                 .AsSingle();
 
-            Container.Bind<PipeSpawner>()
+            Container.Bind<ObstacleSectionSpawner>()
                 .FromComponentInHierarchy()
                 .AsSingle()
                 .NonLazy();
@@ -59,8 +68,9 @@ namespace FlappyBird.Gameplay
                 .AsSingle()
                 .NonLazy();
 
-            Container.BindFactory<Coin, CoinFactory>()
-                .FromComponentInNewPrefab(_coinPrefab);
+            Container.BindInterfacesAndSelfTo<CoinFactory>()
+                .FromComponentOn(_coinFactory.gameObject)
+                .AsSingle();
         }
     }
 }

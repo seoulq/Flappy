@@ -1,4 +1,5 @@
 using UnityEngine;
+using Zenject;
 
 namespace FlappyBird.Gameplay.World
 {
@@ -6,10 +7,18 @@ namespace FlappyBird.Gameplay.World
     {
         [SerializeField] private Transform _spriteA;
         [SerializeField] private Transform _spriteB;
-
+        
+        private Camera _camera;
+        
         private float _spriteWidth;
         private float _spriteZ;
 
+        [Inject]
+        private void Construct(Camera camera)
+        {
+            _camera = camera;
+        }
+        
         public void Initialize()
         {
             var sr = _spriteA.GetComponent<SpriteRenderer>();
@@ -38,7 +47,7 @@ namespace FlappyBird.Gameplay.World
 
         private float GetLeftCameraEdge()
         {
-            var cam = Camera.main;
+            var cam = _camera;
             float distance = Mathf.Abs(cam.transform.position.z - _spriteZ);
             Vector3 leftWorld = cam.ViewportToWorldPoint(
                 new Vector3(0f, 0.5f, distance));

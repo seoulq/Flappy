@@ -15,7 +15,13 @@ namespace FlappyBird.UI.Shop.View
         [SerializeField] private Button _backButton;
         [SerializeField] private GameObject _mainMenuPanel;
 
-        [Inject] private ShopViewModel _viewModel;
+        private ShopViewModel _viewModel;
+
+        [Inject]
+        private void Construct(ShopViewModel viewModel)
+        {
+            _viewModel = viewModel;
+        }
         
         private readonly List<ShopItemView> _itemViews = new();
 
@@ -29,13 +35,13 @@ namespace FlappyBird.UI.Shop.View
             _viewModel.Balance.Changed += OnBalanceChanged;
             _balanceText.text = _viewModel.Balance.Value.ToString();
             
-            foreach (var itemVm in _viewModel.Items)
+            foreach (var itemViewModel in _viewModel.Items)
             {
                 var itemView = Instantiate(_itemPrefab, _itemsContainer);
                 itemView.Bind(
-                    itemVm, 
-                    onPurchase: () => _viewModel.OnPurchaseClicked(itemVm.SkinId),
-                    onSelect: () => _viewModel.OnSelectClicked(itemVm.SkinId)
+                    itemViewModel, 
+                    onPurchase: () => _viewModel.OnPurchaseClicked(itemViewModel.SkinId),
+                    onSelect: () => _viewModel.OnSelectClicked(itemViewModel.SkinId)
                     );
                 _itemViews.Add(itemView);
             }

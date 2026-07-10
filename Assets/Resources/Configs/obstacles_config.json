@@ -3,5 +3,6 @@
   "gapSize": 4.0,
   "minHeight": -2.0,
   "maxHeight": 2.0,
-  "despawnDistanceBehind": 10.0
+  "despawnDistanceBehind": 10.0,
+  "coinSpawnChance": 0.1
 }

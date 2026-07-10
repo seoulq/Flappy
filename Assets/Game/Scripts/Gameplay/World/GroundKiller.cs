@@ -1,4 +1,5 @@
 using FlappyBird.Core.Signals;
+using FlappyBird.Gameplay.Player;
 using UnityEngine;
 using Zenject;
 
@@ -6,6 +7,7 @@ namespace FlappyBird.Gameplay.World
 {
     [RequireComponent(typeof(BoxCollider2D))]
     [RequireComponent(typeof(Rigidbody2D))]
+    
     public class GroundKiller : MonoBehaviour
     {
         private SignalBus _signalBus;
@@ -18,7 +20,7 @@ namespace FlappyBird.Gameplay.World
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (!other.CompareTag("Player")) return;
+            if (!other.TryGetComponent(out PlayerTag player)) return;
             _signalBus.Fire<PlayerDiedSignal>();
         }
     }

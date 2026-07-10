@@ -5,7 +5,7 @@ namespace FlappyBird.Core.Configs
         public float Gravity { get; set; }
         public float JumpForce { get; set; }
         public float ForwardSpeed { get; set; }
-        public float MinRotationZ { get; set; }
-        public float MaxRotationZ { get; set; }
+        public float MinRotationAngle { get; set; }
+        public float MaxRotationAngle { get; set; }
     }
 }

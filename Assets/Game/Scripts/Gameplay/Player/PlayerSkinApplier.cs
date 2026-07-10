@@ -6,10 +6,16 @@ namespace FlappyBird.Gameplay.Player
 {
     public class PlayerSkinApplier : MonoBehaviour
     {
-        [Inject] private IShopService _shopService;
-
-        [SerializeField] private Transform _visualContainer;
-
+        private IShopService _shopService;
+        private PlayerSkinLoader _skinLoader;
+        
+        [Inject]
+        private void Construct(IShopService shopService, PlayerSkinLoader skinLoader)
+        {
+            _shopService = shopService;
+            _skinLoader = skinLoader;
+        }
+        
         private void Start()
         {
             ApplyCurrentSkin();
@@ -19,26 +25,24 @@ namespace FlappyBird.Gameplay.Player
         {
             var skinDef = _shopService.GetSelectedSkin();
             
-            if (skinDef != null && !string.IsNullOrEmpty(skinDef.PrefabKey))
-            {
-                GameObject skinVisualPrefab = Resources.Load<GameObject>(skinDef.PrefabKey);
-                
-                if (skinVisualPrefab != null)
-                {
-                    foreach (Transform child in _visualContainer)
-                    {
-                        Destroy(child.gameObject);
-                    }
-                    var instance = Instantiate(skinVisualPrefab, _visualContainer);
-                    
-                    instance.transform.localPosition = Vector3.zero;
+            if (skinDef == null)
+                return;
 
-                    var controller = GetComponent<PlayerController>();
-                    if (controller != null)
-                    {
-                        controller.UpdateAnimator(instance.GetComponentInChildren<Animator>());
-                    }
-                }
+            GameObject skinInstance = _skinLoader.LoadAndInstantiateSkin(skinDef.PrefabKey);
+
+            if (skinInstance != null)
+            {
+                SetupAnimator(skinInstance);
+            }
+            
+        }
+
+        private void SetupAnimator(GameObject skinInstance)
+        {
+            var controller = GetComponent<PlayerAnimator>();
+            if (controller != null)
+            {
+                controller.SetAnimator(skinInstance.GetComponentInChildren<Animator>());
             }
         }
     }
